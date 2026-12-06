@@ -1,9 +1,8 @@
 use rand::seq::IndexedRandom;
 use serde_json::Value;
-use std::fs;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let text = fs::read_to_string("names.json")?;
+    let text = include_str!("../names.json");
     let data: Value = serde_json::from_str(&text)?;
 
     let entries = data
