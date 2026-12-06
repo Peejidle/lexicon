@@ -3,7 +3,7 @@ use serde_json::Value;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let text = include_str!("../names.json");
-    let data: Value = serde_json::from_str(&text)?;
+    let data: Value = serde_json::from_str(text)?;
 
     let entries = data
         .as_array()
